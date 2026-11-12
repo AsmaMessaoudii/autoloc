@@ -27,6 +27,7 @@ public class Contrat {
     @OneToOne(fetch = FetchType.LAZY)
     Reservation reservation;
 
-    @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "contrat", cascade = CascadeType.PERSIST, orphanRemoval = true, fetch = FetchType.LAZY)
     Set<Paiement> paiements = new HashSet<>();
+
 }

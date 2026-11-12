@@ -1,9 +1,16 @@
 package tn.esprit.asmamessaoudi_4cce10.Service.imple;
 
+
+// use this
+import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.asmamessaoudi_4cce10.Service.IVehiculeServices;
+import tn.esprit.asmamessaoudi_4cce10.domain.Agence;
+import tn.esprit.asmamessaoudi_4cce10.domain.Equipement;
 import tn.esprit.asmamessaoudi_4cce10.domain.Vehicule;
+import tn.esprit.asmamessaoudi_4cce10.repository.IAgenceRepository;
+import tn.esprit.asmamessaoudi_4cce10.repository.IEquipementRepository;
 import tn.esprit.asmamessaoudi_4cce10.repository.IVehiculeRepository;
 
 import java.util.List;
@@ -14,6 +21,8 @@ import java.util.NoSuchElementException;
 public class VehiculeServicesImp implements IVehiculeServices {
 
     private final IVehiculeRepository vehiculeRepository;
+    private final IAgenceRepository agenceRepository;
+    private final IEquipementRepository equipementRepository;
 
     @Override
     public Vehicule create(Vehicule vehicule) {
@@ -78,4 +87,44 @@ public class VehiculeServicesImp implements IVehiculeServices {
             throw new IllegalArgumentException("Le tarif journalier ne peut pas être négatif");
         }
     }
+    @Override
+    public Vehicule assignAgence(Long idVehicule, Long idAgence) {
+        Vehicule vehicule = findById(idVehicule);
+        Agence agence = agenceRepository.findById(idAgence)
+                .orElseThrow(() -> new NoSuchElementException("Agence introuvable: " + idAgence));
+        vehicule.setAgence(agence);
+        return vehiculeRepository.save(vehicule);
+    }
+
+    @Override
+    public Vehicule assignEquipement(Long idVehicule, Long idEquipement) {
+        Vehicule vehicule = findById(idVehicule);
+        Equipement equipement = equipementRepository.findById(idEquipement)
+                .orElseThrow(() -> new NoSuchElementException("Equipement introuvable: " + idEquipement));
+        vehicule.getEquipements().add(equipement);
+        return vehiculeRepository.save(vehicule);
+    }
+
+    @Override
+    @Transactional
+    public void unassignEquipement(Long idVehicule, Long idEquipement) {
+        Vehicule vehicule = findById(idVehicule);
+        Equipement equipement = equipementRepository.findById(idEquipement)
+                .orElseThrow(() -> new NoSuchElementException("Equipement introuvable: " + idEquipement));
+
+        if (!vehicule.getEquipements().remove(equipement)) {
+            throw new NoSuchElementException("Cet equipement n'est pas assigne a ce vehicule");
+        }
+        vehiculeRepository.save(vehicule);
+    }
+
+    @Transactional
+    @Override
+    public Vehicule addAndAssignAgence(Vehicule vehicule, Long idAgence) {
+        Agence agence = agenceRepository.findById(idAgence)
+                .orElseThrow(() -> new NoSuchElementException("Agence introuvable: " + idAgence));
+        vehicule.setAgence(agence);
+        return vehiculeRepository.save(vehicule);
+    }
+
 }

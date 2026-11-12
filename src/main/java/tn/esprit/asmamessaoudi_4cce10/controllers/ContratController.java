@@ -45,4 +45,10 @@ public class ContratController {
         contratService.deleteById(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PostMapping("/with-payments")
+    public ResponseEntity<Contrat> addWithPayments(@RequestBody Contrat c) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(contratService.addWithPayments(c));
+    }
 }

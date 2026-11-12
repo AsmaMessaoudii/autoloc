@@ -45,4 +45,28 @@ public class VehiculeController {
         vehiculeService.deleteById(id);
         return ResponseEntity.noContent().build();
     }
+    @PutMapping("/{idVehicule}/agence/{idAgence}")
+    public Vehicule assignAgence(@PathVariable Long idVehicule,
+                                 @PathVariable Long idAgence) {
+        return vehiculeService.assignAgence(idVehicule, idAgence);
+    }
+
+    @PutMapping("/{idVehicule}/equipement/{idEquipement}")
+    public Vehicule assignEquipement(@PathVariable Long idVehicule,
+                                     @PathVariable Long idEquipement) {
+        return vehiculeService.assignEquipement(idVehicule, idEquipement);
+    }
+
+    @DeleteMapping("/{idVehicule}/equipement/{idEquipement}")
+    public ResponseEntity<Void> unassignEquipement(@PathVariable Long idVehicule,
+                                                   @PathVariable Long idEquipement) {
+        vehiculeService.unassignEquipement(idVehicule, idEquipement);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/agence/{idAgence}")
+    public Vehicule addAndAssignAgence(@RequestBody Vehicule vehicule,
+                                       @PathVariable Long idAgence) {
+        return vehiculeService.addAndAssignAgence(vehicule, idAgence);
+    }
 }

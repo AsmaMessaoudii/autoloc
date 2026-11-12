@@ -29,7 +29,7 @@ public class Vehicule {
     private StatutVehicule statut;
     @ManyToOne
     private Agence agence;
-    @ManyToMany(fetch = FetchType.LAZY)
+    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
     @JoinTable(
             name = "vehicule_equipement",
             joinColumns = @JoinColumn(name = "id_vehicule"),

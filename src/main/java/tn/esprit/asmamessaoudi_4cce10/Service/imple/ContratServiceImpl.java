@@ -2,6 +2,7 @@ package tn.esprit.asmamessaoudi_4cce10.Service.imple;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.asmamessaoudi_4cce10.Service.IContratService;
 import tn.esprit.asmamessaoudi_4cce10.domain.Contrat;
 import tn.esprit.asmamessaoudi_4cce10.repository.IContratRepository;
@@ -52,6 +53,18 @@ public class ContratServiceImpl implements IContratService {
             throw new NoSuchElementException("Contrat introuvable: " + id);
         }
         contratRepository.deleteById(id);
+    }
+
+    @Override
+    @Transactional
+    public Contrat addWithPayments(Contrat c) {
+        if (c.getIdContrat() != null) {
+            throw new IllegalArgumentException("Un nouveau contrat ne doit pas avoir d'identifiant");
+        }
+        if (c.getPaiements() != null) {
+            c.getPaiements().forEach(p -> p.setContrat(c));
+        }
+        return contratRepository.save(c);
     }
 
     private void verifier(Contrat contrat) {
