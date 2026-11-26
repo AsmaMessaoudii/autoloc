@@ -60,4 +60,13 @@ public class AgenceServiceImpl implements IAgenceService {
             throw new IllegalArgumentException("Le nom de l'agence est obligatoire");
         }
     }
+
+    @Override
+    public List<Agence> getByVilleAndAddresse(String ville, String addresse){
+        return agenceRepository.findByVilleContainingIgnoreCaseAndAdresseContainingIgnoreCase(ville, addresse);
+    }
+    @Override
+    public List<Agence> getByNom(String nom){
+        return agenceRepository.findByNomContainingIgnoreCase(nom);
+    }
 }

@@ -11,6 +11,9 @@ public interface IAgenceService {
     List<Agence> findAll();
     Agence update(Long id, Agence agence);
     void deleteById(Long id);
+    List<Agence> getByVilleAndAddresse(String ville, String addresse);
+    List<Agence> getByNom(String nom);
+
 
 
 }

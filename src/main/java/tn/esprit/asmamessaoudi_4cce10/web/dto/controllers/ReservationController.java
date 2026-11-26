@@ -1,4 +1,4 @@
-package tn.esprit.asmamessaoudi_4cce10.controllers;
+package tn.esprit.asmamessaoudi_4cce10.web.dto.controllers;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

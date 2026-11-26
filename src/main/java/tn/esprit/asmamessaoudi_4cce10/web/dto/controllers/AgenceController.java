@@ -1,4 +1,4 @@
-package tn.esprit.asmamessaoudi_4cce10.controllers;
+package tn.esprit.asmamessaoudi_4cce10.web.dto.controllers;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -52,5 +52,15 @@ public class AgenceController {
     public ResponseEntity<Void> deleteAgence(@PathVariable Long id) {
         agenceService.deleteById(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/nom/{nom}")
+    public List<Agence> getByNom(@PathVariable String nom) {
+        return agenceService.getByNom(nom);
+    }
+
+    @GetMapping("/ville/{ville}/adresse/{adresse}")
+    public List<Agence> getByVilleAndAdresse(@PathVariable String ville, @PathVariable String adresse) {
+        return agenceService.getByVilleAndAddresse(ville, adresse);
     }
 }
