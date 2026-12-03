@@ -1,6 +1,9 @@
 package tn.esprit.asmamessaoudi_4cce10.repository;
 
+import org.hibernate.validator.constraints.ParameterScriptAssert;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import tn.esprit.asmamessaoudi_4cce10.domain.CategorieVehicule;
 import tn.esprit.asmamessaoudi_4cce10.domain.StatutVehicule;
 import tn.esprit.asmamessaoudi_4cce10.domain.Vehicule;
@@ -29,4 +32,7 @@ public interface IVehiculeRepository extends JpaRepository<Vehicule, Long> {
     List<Vehicule> findByAgence_IdAgence(Long agenceId);
 
     List<Vehicule> findByAgenceIsNull();
+
+    @Query("select count(v) from Vehicule v where v.statut = 'DISPONIBLE'")
+    Long countVahicule(@Param("categorie") CategorieVehicule categorie);
 }

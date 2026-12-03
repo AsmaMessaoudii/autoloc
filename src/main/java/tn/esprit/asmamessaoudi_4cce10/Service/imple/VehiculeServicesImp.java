@@ -1,6 +1,8 @@
 package tn.esprit.asmamessaoudi_4cce10.Service.imple;
 
 
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -25,6 +27,7 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.NoSuchElementException;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class VehiculeServicesImp implements IVehiculeServices {
@@ -215,5 +218,14 @@ public class VehiculeServicesImp implements IVehiculeServices {
     @Transactional(readOnly = true)
     public List<VehiculeResumeDTO> findSansAgence() {
         return vehiculeMapper.toResumeDtoList(vehiculeRepository.findByAgenceIsNull());
+    }
+
+    @Scheduled(cron = "*/15 * 8-18 * * MON-FRI") // every 15 seconds, 08:00-18:59, Monday to Friday
+    @Override
+    public void vehiculesDispo() {
+        log.debug("In methode Vehicules Dispo");
+        log.info("Vehicules disponibles: {}", vehiculeRepository.countByStatut(StatutVehicule.DISPONIBLE));
+        log.warn("Verifier .....");
+
     }
 }

@@ -43,4 +43,6 @@ public interface IVehiculeServices {
     List<VehiculeResumeDTO> findTop3MoinsChers();
     List<VehiculeResumeDTO> findByAgence(Long agenceId);
     List<VehiculeResumeDTO> findSansAgence();
+
+    void vehiculesDispo();
 }
